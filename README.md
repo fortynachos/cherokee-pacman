@@ -13,3 +13,24 @@ Patch in `pacman/pacman.6h`:
 | `0x0FFE` | `0x2FFE` | `83` → `B9` (ROM bank checksum) |
 
 Gameplay extra-life logic and jump tables are unchanged; only the on-screen digit destination moves off-screen.
+
+## Deploy to r12ngames.com
+
+The live game is **GitHub Pages** at [r12ngames/r12ngames.github.io](https://github.com/r12ngames/r12ngames.github.io). It loads `pacman.zip` in the browser via Emularity. Merging a PR here updates the ROM source only; you still need to update `pacman.zip` in the Pages repo.
+
+From your machine (with both repos cloned under `~/Projects`):
+
+```bash
+cd ~/Projects/cherokee-pacman
+git pull origin master
+
+./scripts/update-site-pacman-zip.sh ~/Projects/r12ngames.github.io
+
+cd ~/Projects/r12ngames.github.io
+git checkout -b hide-bonus-10-fix
+git add pacman.zip
+git commit -m "Update pacman.zip with intro bonus digit fix"
+git push -u origin hide-bonus-10-fix
+```
+
+Merge that branch on GitHub, then hard-refresh https://r12ngames.com.
